@@ -575,7 +575,7 @@ const pageTitle = "Meet Kiosy — Asisten AI & Workspace Otomatisasi Bisnis";
       </section>
 
       <!-- =========================================================
-           BOTTOM CTA & SHOWCASE KARAKTER (SEPERTI GAMBAR 1)
+           BOTTOM CTA & SHOWCASE KARAKTER HIDUP (GERAK ACAK)
       ========================================================= -->
       <section class="bottom-cta-section" id="mulai">
         <div class="bottom-cta-container">
@@ -599,43 +599,51 @@ const pageTitle = "Meet Kiosy — Asisten AI & Workspace Otomatisasi Bisnis";
           <!-- Panggung Parade Maskot Besar di Tengah + Agen Mengapit di Kiri & Kanan -->
           <div class="parade-stage">
             <div class="parade-left">
-              <img src="/kiosy-agent-yudistira.webp" alt="Yudistira" class="parade-bot b-far" />
-              <img src="/kiosy-agent-bima.webp" alt="Bima" class="parade-bot b-mid" />
-              <img src="/kiosy-agent-arjuna.webp" alt="Arjuna" class="parade-bot b-near" />
+              <div class="parade-bot-slot b-far">
+                <img src="/kiosy-agent-yudistira.webp" alt="Yudistira" class="alive-character" data-role="agent" />
+              </div>
+              <div class="parade-bot-slot b-mid">
+                <img src="/kiosy-agent-bima.webp" alt="Bima" class="alive-character" data-role="agent" />
+              </div>
+              <div class="parade-bot-slot b-near">
+                <img src="/kiosy-agent-arjuna.webp" alt="Arjuna" class="alive-character" data-role="agent" />
+              </div>
             </div>
 
             <div class="parade-center">
               <div class="parade-glow"></div>
-              <img src="/kiosy-mascot.webp" alt="Kiosy" class="parade-hero-mascot" />
+              <img src="/kiosy-mascot.webp" alt="Kiosy" class="parade-hero-mascot alive-character" data-role="leader" />
             </div>
 
             <div class="parade-right">
-              <img src="/kiosy-agent-nakula.webp" alt="Nakula" class="parade-bot b-near" />
-              <img src="/kiosy-agent-sadewa.webp" alt="Sadewa" class="parade-bot b-mid" />
-              <img src="/kiosy-agent-srikandi.webp" alt="Srikandi" class="parade-bot b-far" />
+              <div class="parade-bot-slot b-near">
+                <img src="/kiosy-agent-nakula.webp" alt="Nakula" class="alive-character" data-role="agent" />
+              </div>
+              <div class="parade-bot-slot b-mid">
+                <img src="/kiosy-agent-sadewa.webp" alt="Sadewa" class="alive-character" data-role="agent" />
+              </div>
+              <div class="parade-bot-slot b-far">
+                <img src="/kiosy-agent-srikandi.webp" alt="Srikandi" class="alive-character" data-role="agent" />
+              </div>
             </div>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- =========================================================
-         FOOTER PERSIS SEPERTI GAMBAR 1 (IMAGE_B9D000.JPG)
-    ========================================================= -->
+    <!-- FOOTER -->
     <footer class="site-footer" id="kontak">
       <div class="footer-container">
         <div class="footer-grid">
-          <!-- Kolom 1: Brand + Deskripsi + Store Badges -->
           <div class="footer-brand-col">
             <a href="/" class="footer-brand">
               <span class="brand-icon">K</span>
-              <span class="brand-name">kiosy.id</span>
+              <span class="brand-name">kiosy.my.id</span>
             </a>
             <p class="footer-tagline">
               Tim agen AI pribadi Anda dalam satu ruang kerja terpadu, dengan Kiosy di sisi Anda.
             </p>
 
-            <!-- Tombol Store Badges (Microsoft Store, Google Play, App Store) -->
             <div class="store-badges">
               <a href="#download-windows" class="store-badge-btn">
                 <svg viewBox="0 0 24 24" class="store-icon">
@@ -674,7 +682,6 @@ const pageTitle = "Meet Kiosy — Asisten AI & Workspace Otomatisasi Bisnis";
             </div>
           </div>
 
-          <!-- Kolom 2: PRODUCT -->
           <div class="footer-col">
             <h4>PRODUCT</h4>
             <ul>
@@ -686,7 +693,6 @@ const pageTitle = "Meet Kiosy — Asisten AI & Workspace Otomatisasi Bisnis";
             </ul>
           </div>
 
-          <!-- Kolom 3: GUIDES -->
           <div class="footer-col">
             <h4>GUIDES</h4>
             <ul>
@@ -701,7 +707,6 @@ const pageTitle = "Meet Kiosy — Asisten AI & Workspace Otomatisasi Bisnis";
             </ul>
           </div>
 
-          <!-- Kolom 4: RESOURCES -->
           <div class="footer-col">
             <h4>RESOURCES</h4>
             <ul>
@@ -712,7 +717,6 @@ const pageTitle = "Meet Kiosy — Asisten AI & Workspace Otomatisasi Bisnis";
             </ul>
           </div>
 
-          <!-- Kolom 5: COMMUNITY -->
           <div class="footer-col">
             <h4>COMMUNITY</h4>
             <ul>
@@ -745,9 +749,8 @@ const pageTitle = "Meet Kiosy — Asisten AI & Workspace Otomatisasi Bisnis";
           </div>
         </div>
 
-        <!-- Baris Copyright Bawah -->
         <div class="footer-bottom">
-          <p>© 2026 kiosy.id. All rights reserved.</p>
+          <p>© 2026 kiosy.my.id. All rights reserved.</p>
           <div class="footer-legal">
             <a href="#privacy">Privacy</a>
             <a href="#terms">Terms</a>
@@ -756,14 +759,14 @@ const pageTitle = "Meet Kiosy — Asisten AI & Workspace Otomatisasi Bisnis";
       </div>
     </footer>
 
-    <!-- Script Luar Angkasa 3D, Laser Acak, & Gerak Robotik -->
+    <!-- Script Luar Angkasa 3D, Laser Acak, & Gerak Hidup Tidak Beraturan -->
     <script>
       const canvas = document.getElementById('space-laser-canvas') as HTMLCanvasElement;
       const ctx = canvas.getContext('2d');
       const targetEl = document.getElementById('kiosy-target');
       const flashEl = document.getElementById('shield-flash');
 
-      // 1. GERAK ROBOTIK ACAK & JEDA REALISTIS
+      // 1. GERAK ROBOTIK ACAK KIOSY DI HERO
       let currentX = 0;
       let currentY = 0;
       let currentRot = 0;
@@ -817,6 +820,73 @@ const pageTitle = "Meet Kiosy — Asisten AI & Workspace Otomatisasi Bisnis";
       }
 
       setTimeout(moveRobotPopping, 700);
+
+      // 1B. GERAK HIDUP TIDAK BERATURAN UNTUK SELURUH KARAKTER PARADE (KIOSY + 6 AGEN)
+      const aliveCharacters = document.querySelectorAll<HTMLElement>('.alive-character');
+
+      aliveCharacters.forEach((charEl) => {
+        const isLeader = charEl.dataset.role === 'leader';
+
+        function animateAliveCharacter() {
+          const action = Math.floor(Math.random() * 6);
+          const duration = (0.28 + Math.random() * 0.45).toFixed(2);
+          const dir = Math.random() > 0.5 ? 1 : -1;
+
+          if (action === 0) {
+            // Melayang naik ringan (hover breath)
+            const lift = isLeader ? -(6 + Math.random() * 8) : -(4 + Math.random() * 6);
+            const tilt = dir * (1.5 + Math.random() * 3);
+            charEl.style.transition = `transform ${duration}s cubic-bezier(0.34, 1.56, 0.64, 1)`;
+            charEl.style.transform = `translateY(${lift}px) rotate(${tilt}deg) scale(1.02)`;
+          } else if (action === 1) {
+            // Menoleh penasaran (head tilt kiri / kanan)
+            const tilt = dir * (isLeader ? 5 + Math.random() * 5 : 6 + Math.random() * 7);
+            const shiftX = dir * (3 + Math.random() * 5);
+            charEl.style.transition = `transform ${duration}s cubic-bezier(0.25, 1.35, 0.45, 1)`;
+            charEl.style.transform = `translate(${shiftX}px, -2px) rotate(${tilt}deg)`;
+          } else if (action === 2) {
+            // Lompatan kecil antusias (double hop)
+            const hopHeight = isLeader ? -11 : -8;
+            charEl.style.transition = 'transform 0.16s cubic-bezier(0.2, 1.5, 0.4, 1)';
+            charEl.style.transform = `translateY(${hopHeight}px) rotate(${dir * 4}deg) scale(1.04)`;
+
+            setTimeout(() => {
+              charEl.style.transition = 'transform 0.18s ease-out';
+              charEl.style.transform = `translateY(0px) rotate(${-dir * 2}deg) scale(0.98)`;
+            }, 170);
+
+            setTimeout(() => {
+              charEl.style.transition = 'transform 0.22s ease-out';
+              charEl.style.transform = `translateY(0px) rotate(0deg) scale(1)`;
+            }, 360);
+
+            scheduleNextAliveMove();
+            return;
+          } else if (action === 3) {
+            // Geser posisi santai sambil sedikit menunduk/menyapa
+            const shiftX = dir * (4 + Math.random() * 7);
+            const shiftY = Math.random() > 0.5 ? -3 : 2;
+            const tilt = dir * (2 + Math.random() * 4);
+            charEl.style.transition = `transform ${duration}s ease-in-out`;
+            charEl.style.transform = `translate(${shiftX}px, ${shiftY}px) rotate(${tilt}deg)`;
+          } else {
+            // Kembali ke pose tenang & diam sejenak
+            charEl.style.transition = `transform ${duration}s ease-out`;
+            charEl.style.transform = `translate(0px, 0px) rotate(0deg) scale(1)`;
+          }
+
+          scheduleNextAliveMove();
+        }
+
+        function scheduleNextAliveMove() {
+          // Waktu jeda benar-benar acak antara 350ms sampai 3200ms per karakter
+          const irregularDelay = 350 + Math.random() * 2850;
+          setTimeout(animateAliveCharacter, irregularDelay);
+        }
+
+        // Start awal juga diacak agar tidak mulai barengan
+        setTimeout(animateAliveCharacter, 200 + Math.random() * 1800);
+      });
 
       // 2. BINTANG 3D PARALLAX
       let width = (canvas.width = window.innerWidth);
@@ -2342,7 +2412,7 @@ const pageTitle = "Meet Kiosy — Asisten AI & Workspace Otomatisasi Bisnis";
       }
 
       /* =========================================================
-         BOTTOM CTA & PARADE KARAKTER (SEPERTI GAMBAR 1)
+         BOTTOM CTA & PARADE KARAKTER HIDUP (GERAK ACAK)
       ========================================================= */
       .bottom-cta-section {
         position: relative;
@@ -2423,7 +2493,7 @@ const pageTitle = "Meet Kiosy — Asisten AI & Workspace Otomatisasi Bisnis";
         gap: 1rem;
         max-width: 1140px;
         margin: 0 auto;
-        padding-top: 1rem;
+        padding-top: 1.5rem;
       }
 
       .parade-left,
@@ -2434,30 +2504,35 @@ const pageTitle = "Meet Kiosy — Asisten AI & Workspace Otomatisasi Bisnis";
         padding-bottom: 1.5rem;
       }
 
-      .parade-bot {
-        object-fit: contain;
-        filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.75));
-        transition: transform 0.25s ease;
+      .parade-bot-slot {
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
       }
 
-      .parade-bot:hover {
-        transform: translateY(-8px);
-      }
-
-      .parade-bot.b-far {
+      .parade-bot-slot.b-far {
         width: 82px;
         height: 100px;
       }
 
-      .parade-bot.b-mid {
+      .parade-bot-slot.b-mid {
         width: 92px;
         height: 112px;
-        transform: translateY(-14px);
+        margin-bottom: 14px;
       }
 
-      .parade-bot.b-near {
+      .parade-bot-slot.b-near {
         width: 108px;
         height: 130px;
+      }
+
+      .alive-character {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        transform-origin: bottom center;
+        will-change: transform;
+        filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.75));
       }
 
       .parade-center {
@@ -2494,9 +2569,7 @@ const pageTitle = "Meet Kiosy — Asisten AI & Workspace Otomatisasi Bisnis";
         filter: drop-shadow(0 18px 32px rgba(0, 0, 0, 0.85));
       }
 
-      /* =========================================================
-         FOOTER (PERSIS SEPERTI GAMBAR 1)
-      ========================================================= */
+      /* FOOTER */
       .site-footer {
         position: relative;
         z-index: 6;
@@ -2536,7 +2609,6 @@ const pageTitle = "Meet Kiosy — Asisten AI & Workspace Otomatisasi Bisnis";
         margin-bottom: 1.35rem;
       }
 
-      /* Store Badges */
       .store-badges {
         display: flex;
         flex-direction: column;
@@ -2596,7 +2668,6 @@ const pageTitle = "Meet Kiosy — Asisten AI & Workspace Otomatisasi Bisnis";
         color: #ffffff;
       }
 
-      /* Kolom Link Footer */
       .footer-col h4 {
         font-size: 0.68rem;
         font-weight: 700;
@@ -2630,7 +2701,6 @@ const pageTitle = "Meet Kiosy — Asisten AI & Workspace Otomatisasi Bisnis";
         gap: 0.45rem;
       }
 
-      /* Baris Bawah Copyright */
       .footer-bottom {
         display: flex;
         align-items: center;
@@ -2656,9 +2726,7 @@ const pageTitle = "Meet Kiosy — Asisten AI & Workspace Otomatisasi Bisnis";
         color: #ffffff;
       }
 
-      /* =========================================================
-         RESPONSIF LAYAR TABLET & HP
-      ========================================================= */
+      /* RESPONSIF LAYAR TABLET & HP */
       @media (max-width: 1024px) {
         .seira-body {
           grid-template-columns: 220px 1fr;
