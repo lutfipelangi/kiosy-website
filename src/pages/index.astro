@@ -1680,6 +1680,7 @@ const pageTitle = "Meet Kiosy — Asisten AI & Workspace Otomatisasi Bisnis";
         color: #fff;
         font-weight: 700;
         font-size: 1.15rem;
+        flex-shrink: 0;
       }
 
       .brand-icon {
@@ -1720,12 +1721,16 @@ const pageTitle = "Meet Kiosy — Asisten AI & Workspace Otomatisasi Bisnis";
       }
 
       .btn-lang {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
         background: rgba(255, 255, 255, 0.06);
         border: 1px solid var(--border-color);
         color: #e5e7eb;
-        padding: 0.42rem 0.75rem;
+        padding: 0.42rem 0.85rem;
         border-radius: 999px;
         font-size: 0.8rem;
+        white-space: nowrap;
         cursor: pointer;
       }
 
@@ -1737,6 +1742,7 @@ const pageTitle = "Meet Kiosy — Asisten AI & Workspace Otomatisasi Bisnis";
         border-radius: 999px;
         font-size: 0.82rem;
         font-weight: 600;
+        white-space: nowrap;
       }
 
       .btn-accent-sm {
@@ -1747,6 +1753,7 @@ const pageTitle = "Meet Kiosy — Asisten AI & Workspace Otomatisasi Bisnis";
         border-radius: 999px;
         font-size: 0.82rem;
         font-weight: 600;
+        white-space: nowrap;
         box-shadow: 0 0 18px rgba(255, 122, 0, 0.4);
       }
 
@@ -1820,14 +1827,14 @@ const pageTitle = "Meet Kiosy — Asisten AI & Workspace Otomatisasi Bisnis";
       }
 
       .hero-title {
-        font-size: clamp(2.8rem, 6.5vw, 4.75rem);
+        font-size: clamp(2.4rem, 6.5vw, 4.75rem);
         font-weight: 800;
         letter-spacing: -0.03em;
         line-height: 1.1;
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 0.45em;
+        gap: 0.35em;
         margin-bottom: 1.25rem;
       }
 
@@ -1909,6 +1916,7 @@ const pageTitle = "Meet Kiosy — Asisten AI & Workspace Otomatisasi Bisnis";
       .btn-primary-large {
         display: inline-flex;
         align-items: center;
+        justify-content: center;
         gap: 0.7rem;
         background: #ffffff;
         color: #050a17;
@@ -1932,6 +1940,7 @@ const pageTitle = "Meet Kiosy — Asisten AI & Workspace Otomatisasi Bisnis";
       .btn-secondary-large {
         display: inline-flex;
         align-items: center;
+        justify-content: center;
         gap: 0.5rem;
         background: rgba(255, 255, 255, 0.06);
         border: 1px solid var(--border-color);
@@ -2735,9 +2744,7 @@ const pageTitle = "Meet Kiosy — Asisten AI & Workspace Otomatisasi Bisnis";
         font-size: 0.9rem;
       }
 
-      /* =========================================================
-         SECTION TIM AGEN (GERAK HIDUP ACAK + INTERAKTIF MOUSE)
-      ========================================================= */
+      /* SECTION TIM AGEN */
       .agents-section {
         position: relative;
         z-index: 5;
@@ -2925,9 +2932,7 @@ const pageTitle = "Meet Kiosy — Asisten AI & Workspace Otomatisasi Bisnis";
         letter-spacing: 0.02em;
       }
 
-      /* =========================================================
-         BOTTOM CTA (BERSIH TANPA 7 ROBOT BAWAH, TEKS FADE IN/OUT)
-      ========================================================= */
+      /* BOTTOM CTA */
       .bottom-cta-section {
         position: relative;
         z-index: 5;
@@ -2979,6 +2984,7 @@ const pageTitle = "Meet Kiosy — Asisten AI & Workspace Otomatisasi Bisnis";
       .btn-white-pill {
         display: inline-flex;
         align-items: center;
+        justify-content: center;
         gap: 0.5rem;
         background: #f4f4f5;
         color: #09090b;
@@ -2997,6 +3003,7 @@ const pageTitle = "Meet Kiosy — Asisten AI & Workspace Otomatisasi Bisnis";
       .btn-dark-pill {
         display: inline-flex;
         align-items: center;
+        justify-content: center;
         gap: 0.5rem;
         background: rgba(24, 24, 28, 0.85);
         border: 1px solid rgba(255, 255, 255, 0.12);
@@ -3177,7 +3184,9 @@ const pageTitle = "Meet Kiosy — Asisten AI & Workspace Otomatisasi Bisnis";
         color: #ffffff;
       }
 
-      /* RESPONSIF LAYAR TABLET & HP */
+      /* =========================================================
+         RESPONSIF LAYAR TABLET & HP (MOBILE POLISHED)
+      ========================================================= */
       @media (max-width: 1024px) {
         .seira-body {
           grid-template-columns: 220px 1fr;
@@ -3204,27 +3213,134 @@ const pageTitle = "Meet Kiosy — Asisten AI & Workspace Otomatisasi Bisnis";
       }
 
       @media (max-width: 768px) {
-        .nav-links {
+        .navbar {
+          padding: 0.95rem 1.15rem;
+        }
+        .nav-links,
+        .btn-white-sm,
+        .btn-accent-sm {
           display: none;
+        }
+        .btn-lang {
+          padding: 0.38rem 0.75rem;
+          font-size: 0.78rem;
+        }
+        .hero {
+          padding: 1.8rem 1.15rem 1.5rem;
+        }
+        .os-pill {
+          border-radius: 16px;
+          padding: 0.5rem 0.85rem;
+          gap: 0.42rem 0.5rem;
+          font-size: 0.72rem;
+          max-width: 100%;
+        }
+        .os-item,
+        .avail-text {
+          font-size: 0.72rem;
+        }
+        .hero-title {
+          font-size: clamp(2.15rem, 9vw, 2.75rem);
+          gap: 0.28em;
+          margin-bottom: 1rem;
+        }
+        .mascot-robot {
+          width: 1.28em;
+          height: 1.28em;
+        }
+        .hero-subtitle {
+          font-size: 0.94rem;
+          line-height: 1.6;
+          margin-bottom: 1.65rem;
+        }
+        .hero-cta {
+          flex-direction: column;
+          align-items: center;
+          gap: 0.7rem;
+          margin-bottom: 2.5rem;
+        }
+        .btn-primary-large,
+        .btn-secondary-large {
+          width: 100%;
+          max-width: 300px;
+          padding: 0.75rem 1.25rem;
+          font-size: 0.88rem;
+        }
+        .seira-topbar {
+          padding: 0.55rem 0.75rem;
+        }
+        .model-chip {
+          font-size: 0.68rem;
+          padding: 0.2rem 0.55rem;
         }
         .seira-body {
           grid-template-columns: 1fr;
+          min-height: 440px;
         }
         .seira-sidebar {
           display: none;
         }
+        .seira-chat-center {
+          padding: 1rem;
+        }
+        .user-bubble {
+          max-width: 90%;
+          font-size: 0.8rem;
+        }
       }
 
       @media (max-width: 540px) {
+        .agents-section {
+          padding: 2.5rem 1.1rem 2rem;
+        }
+        .agents-title {
+          font-size: 1.75rem;
+        }
+        .agents-subtitle {
+          font-size: 0.9rem;
+          margin-bottom: 2.25rem;
+        }
         .agents-stage {
           grid-template-columns: repeat(2, 1fr);
+          gap: 1.5rem 0.75rem;
         }
         .agent-img-box {
-          width: 105px;
-          height: 125px;
+          width: 96px;
+          height: 115px;
+        }
+        .agent-img-box.leader-img {
+          width: 142px;
+          height: 162px;
+        }
+        .agent-badge {
+          min-width: 112px;
+          padding: 0.36rem 0.65rem;
+        }
+        .agent-name {
+          font-size: 0.75rem;
+        }
+        .agent-desc {
+          font-size: 0.62rem;
+        }
+        .bottom-cta-section {
+          padding: 1.5rem 1.15rem 3.5rem;
+        }
+        .bottom-cta-lead {
+          font-size: 0.9rem;
+        }
+        .bottom-cta-buttons {
+          flex-direction: column;
+          align-items: center;
+        }
+        .btn-white-pill,
+        .btn-dark-pill {
+          width: 100%;
+          max-width: 280px;
         }
         .footer-grid {
           grid-template-columns: 1fr;
+          gap: 1.75rem;
+          padding-bottom: 2.25rem;
         }
         .footer-bottom {
           flex-direction: column;
