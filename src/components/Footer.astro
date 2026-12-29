@@ -9,7 +9,7 @@ const issuesUrl = `${repoUrl}/issues`;
   <div class="footer-container">
     <div class="footer-brand">
       <a href="/" class="footer-logo">
-        <span class="logo-badge">K</span>
+        <img src="/kiosy-mascot.webp" alt="Logo Kiosy" class="f-brand-img" />
         <span class="logo-text">kiosy.my.id</span>
       </a>
       <p class="footer-desc">
@@ -197,4 +197,13 @@ const issuesUrl = `${repoUrl}/issues`;
       grid-template-columns: repeat(2, 1fr);
     }
   }
+
+  .f-brand-img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.35));
+  }
+
 </style>
