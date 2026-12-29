@@ -1,0 +1,291 @@
+---
+const repoUrl = "https://github.com/lutfipelangi/kiosy-releases";
+---
+
+<header class="k-navbar">
+  <div class="k-nav-inner">
+    <!-- Kiri: Logo -->
+    <a href="/" class="k-brand">
+      <span class="k-brand-icon">K</span>
+      <span class="k-brand-text">Kiosy</span>
+    </a>
+
+    <!-- Tengah: Menu -->
+    <nav class="k-nav-links" aria-label="Main navigation">
+      <div class="k-dropdown">
+        <button type="button" class="k-nav-item k-dropdown-trigger" aria-expanded="false">
+          Produk <span class="k-caret">▾</span>
+        </button>
+
+        <!-- Mega Dropdown ala Seira -->
+        <div class="k-mega-menu">
+          <div class="k-mega-card">
+            <div class="k-mega-badge">OPEN BETA</div>
+            <h4>Meet Kiosy</h4>
+            <p>Tim agen AI pribadi Anda dalam satu ruang kerja terpadu.</p>
+            <a href="#download" class="k-mega-cta">Lihat rilis Linux →</a>
+          </div>
+
+          <div class="k-mega-list">
+            <a href="#features" class="k-mega-item">
+              <span class="k-mega-icon">⚡</span>
+              <div>
+                <strong>Fitur Utama</strong>
+                <small>Otomatisasi chat, pesanan, dan alur kerja.</small>
+              </div>
+            </a>
+            <a href="#agents" class="k-mega-item">
+              <span class="k-mega-icon">🤖</span>
+              <div>
+                <strong>Tim Agen</strong>
+                <small>Yudistira, Arjuna, Srikandi, Nakula, Sadewa.</small>
+              </div>
+            </a>
+            <a href="#workflow" class="k-mega-item">
+              <span class="k-mega-icon">🔄</span>
+              <div>
+                <strong>Alur Kerja</strong>
+                <small>Kolaborasi antar agen secara real-time.</small>
+              </div>
+            </a>
+            <a href="#download" class="k-mega-item">
+              <span class="k-mega-icon">💻</span>
+              <div>
+                <strong>Aplikasi Desktop</strong>
+                <small>Tersedia untuk Linux (.deb &amp; AppImage).</small>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <a href="#agents" class="k-nav-item">Tim Agen</a>
+      <a href="#workflow" class="k-nav-item">Alur Kerja</a>
+      <a href="#pricing" class="k-nav-item">Harga</a>
+      <a href="#guides" class="k-nav-item">Panduan</a>
+      <a href="#download" class="k-nav-item">Download</a>
+    </nav>
+
+    <!-- Kanan: Tombol -->
+    <div class="k-nav-actions">
+      <a href={repoUrl} target="_blank" rel="noreferrer" class="k-btn-ghost">
+        GitHub
+      </a>
+      <a href="#download" class="k-btn-white">
+        Download
+      </a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .k-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(7, 8, 12, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .k-nav-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    height: 64px;
+    padding: 0 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+  .k-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    text-decoration: none;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.05rem;
+    flex-shrink: 0;
+  }
+  .k-brand-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    display: grid;
+    place-items: center;
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: #fff;
+  }
+  .k-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .k-nav-item {
+    color: #a1a1aa;
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0.45rem 0.75rem;
+    border-radius: 8px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    transition: color 0.15s ease, background 0.15s ease;
+  }
+  .k-nav-item:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .k-caret {
+    font-size: 0.7rem;
+    opacity: 0.75;
+    margin-left: 2px;
+  }
+  .k-dropdown {
+    position: relative;
+  }
+  .k-mega-menu {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: -20px;
+    width: 520px;
+    padding: 0.75rem;
+    border-radius: 16px;
+    background: #0f1117;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    display: grid;
+    grid-template-columns: 185px 1fr;
+    gap: 0.75rem;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+  }
+  .k-dropdown:hover .k-mega-menu,
+  .k-dropdown:focus-within .k-mega-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  .k-mega-card {
+    background: linear-gradient(160deg, rgba(249, 115, 22, 0.18), rgba(15, 17, 23, 0.95));
+    border: 1px solid rgba(249, 115, 22, 0.28);
+    border-radius: 12px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.6rem;
+  }
+  .k-mega-badge {
+    align-self: flex-start;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #fdba74;
+    background: rgba(249, 115, 22, 0.16);
+    border: 1px solid rgba(249, 115, 22, 0.35);
+    padding: 0.2rem 0.45rem;
+    border-radius: 999px;
+  }
+  .k-mega-card h4 {
+    margin: 0;
+    font-size: 1rem;
+    color: #fff;
+  }
+  .k-mega-card p {
+    margin: 0;
+    font-size: 0.78rem;
+    color: #cbd5e1;
+    line-height: 1.45;
+  }
+  .k-mega-cta {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #fb923c;
+    text-decoration: none;
+  }
+  .k-mega-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .k-mega-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.6rem 0.7rem;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: background 0.15s ease;
+  }
+  .k-mega-item:hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .k-mega-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.06);
+    display: grid;
+    place-items: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+  .k-mega-item strong {
+    display: block;
+    font-size: 0.85rem;
+    color: #f4f4f5;
+    margin-bottom: 2px;
+  }
+  .k-mega-item small {
+    display: block;
+    font-size: 0.75rem;
+    color: #9ca3af;
+    line-height: 1.35;
+  }
+  .k-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+  .k-btn-ghost {
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #e4e4e7;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    text-decoration: none;
+    transition: background 0.15s ease;
+  }
+  .k-btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+  .k-btn-white {
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #09090b;
+    background: #ffffff;
+    text-decoration: none;
+    transition: opacity 0.15s ease;
+  }
+  .k-btn-white:hover {
+    opacity: 0.9;
+  }
+  @media (max-width: 860px) {
+    .k-nav-links {
+      display: none;
+    }
+  }
+</style>
