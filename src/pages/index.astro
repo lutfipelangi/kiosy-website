@@ -3181,6 +3181,44 @@ const pageTitle = "Meet Kiosy — Asisten AI & Workspace Otomatisasi Bisnis";
           text-align: center;
         }
       }
-    </style>
+    
+/* === LIVE DASHBOARD EFFECTS === */
+@keyframes livePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+@keyframes badgeGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.55); }
+  50% { box-shadow: 0 0 10px 2px rgba(244, 63, 94, 0.35); }
+}
+
+@keyframes blinkCursor {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* Titik aktivitas teal berdenyut halus */
+.act-dot.teal {
+  display: inline-block;
+  animation: livePulse 1.8s ease-in-out infinite;
+}
+
+/* Badge merah Inbox (2) berdenyut lembut */
+.unread-badge {
+  animation: badgeGlow 2.4s ease-in-out infinite;
+}
+
+/* Kursor ketik berkedip di Message Arjuna */
+.composer-input::after {
+  content: "|";
+  display: inline-block;
+  margin-left: 3px;
+  color: #14b8a6;
+  font-weight: 400;
+  animation: blinkCursor 1s step-end infinite;
+}
+
+</style>
   </body>
 </html>
