@@ -3189,8 +3189,16 @@ const pageTitle = "Meet Kiosy — Asisten AI & Workspace Otomatisasi Bisnis";
 }
 
 @keyframes badgeGlow {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.55); }
-  50% { box-shadow: 0 0 10px 2px rgba(244, 63, 94, 0.35); }
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.85);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(1.18);
+    box-shadow: 0 0 12px 4px rgba(244, 63, 94, 0.75);
+    filter: brightness(1.25);
+  }
 }
 
 @keyframes blinkCursor {
@@ -3206,7 +3214,11 @@ const pageTitle = "Meet Kiosy — Asisten AI & Workspace Otomatisasi Bisnis";
 
 /* Badge merah Inbox (2) berdenyut lembut */
 .unread-badge {
-  animation: badgeGlow 2.4s ease-in-out infinite;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  animation: badgeGlow 1.6s ease-in-out infinite !important;
+  will-change: transform, box-shadow;
 }
 
 /* Kursor ketik berkedip di Message Arjuna */
