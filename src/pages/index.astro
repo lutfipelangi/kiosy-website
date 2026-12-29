@@ -1,7 +1,12 @@
 ---
 // src/pages/index.astro
+import DownloadSection from "../components/DownloadSection.astro";
+import Footer from "../components/Footer.astro";
+
 const pageTitle = "Meet Kiosy — Asisten AI & Workspace Otomatisasi Bisnis";
 ---
+
+
 
 <!doctype html>
 <html lang="id">
@@ -880,180 +885,8 @@ const pageTitle = "Meet Kiosy — Asisten AI & Workspace Otomatisasi Bisnis";
     </main>
 
     <!-- FOOTER -->
-    <footer class="site-footer" id="kontak">
-      <div class="footer-container">
-        <div class="footer-grid">
-          <div class="footer-brand-col">
-            <a href="/" class="footer-brand">
-              <span class="brand-icon">K</span>
-              <span class="brand-name">kiosy.my.id</span>
-            </a>
-            <p class="footer-tagline">
-              Tim agen AI pribadi Anda dalam satu ruang kerja terpadu, dengan
-              Kiosy di sisi Anda.
-            </p>
-
-            <div class="store-badges">
-              <a href="https://github.com/lutfipelangi/kiosy-releases/releases" target="_blank" rel="noreferrer" class="store-badge-btn">
-                <svg viewBox="0 0 24 24" class="store-icon">
-                  <path fill="#f25022" d="M2 2h9.5v9.5H2z" />
-                  <path fill="#7fba00" d="M12.5 2H22v9.5h-9.5z" />
-                  <path fill="#00a4ef" d="M2 12.5h9.5V22H2z" />
-                  <path fill="#ffb900" d="M12.5 12.5H22V22h-9.5z" />
-                </svg>
-                <div class="store-text">
-                  <small>Download from</small>
-                  <strong>Microsoft Store</strong>
-                </div>
-              </a>
-
-              <div class="store-badges-row">
-                <a href="#download-android" class="store-badge-btn">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    class="store-icon cyan-play"
-                  >
-                    <path d="M3 20.5v-17c0-.83.94-1.3 1.6-.8l14 8.5c.6.37.6 1.23 0 1.6l-14 8.5c-.66.5-1.6.03-1.6-.8z" />
-                  </svg>
-                  <div class="store-text">
-                    <small>GET IT ON</small>
-                    <strong>Google Play</strong>
-                  </div>
-                </a>
-
-                <a href="#download-ios" class="store-badge-btn">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    class="store-icon"
-                  >
-                    <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.3c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.15 1.86-1.02 2.96 1.07.08 2.17-.53 2.84-1.34z" />
-                  </svg>
-                  <div class="store-text">
-                    <small>Download on the</small>
-                    <strong>App Store</strong>
-                  </div>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div class="footer-col">
-            <h4>PRODUCT</h4>
-            <ul>
-              <li>
-                <a href="#fitur">Features</a>
-              </li>
-              <li>
-                <a href="#agen">Tim Agen</a>
-              </li>
-              <li>
-                <a href="#harga">Pricing</a>
-              </li>
-              <li>
-                <a href="#mulai">Download</a>
-              </li>
-              <li>
-                <a href="#faq">FAQ</a>
-              </li>
-            </ul>
-          </div>
-
-          <div class="footer-col">
-            <h4>GUIDES</h4>
-            <ul>
-              <li>
-                <a href="#engines">Engines</a>
-              </li>
-              <li>
-                <a href="#claude">Claude Code app</a>
-              </li>
-              <li>
-                <a href="#codex">Codex app</a>
-              </li>
-              <li>
-                <a href="#mac">Kiosy for Mac</a>
-              </li>
-              <li>
-                <a href="#win">Kiosy for Windows</a>
-              </li>
-              <li>
-                <a href="#linux">Kiosy for Linux</a>
-              </li>
-              <li>
-                <a href="#android">Kiosy for Android</a>
-              </li>
-              <li>
-                <a href="#selfhost">Self-hosted</a>
-              </li>
-            </ul>
-          </div>
-
-          <div class="footer-col">
-            <h4>RESOURCES</h4>
-            <ul>
-              <li>
-                <a href="#docs">Docs</a>
-              </li>
-              <li>
-                <a href="https://github.com/lutfipelangi/kiosy-releases/releases" target="_blank" rel="noreferrer">Releases</a>
-              </li>
-              <li>
-                <a href="#issues">Report an issue</a>
-              </li>
-              <li>
-                <a href="#security">Security</a>
-              </li>
-            </ul>
-          </div>
-
-          <div class="footer-col">
-            <h4>COMMUNITY</h4>
-            <ul>
-              <li>
-                <a
-                  href="https://github.com/lutfipelangi/kiosy-releases"
-                  target="_blank"
-                  rel="noreferrer"
-                  class="footer-social-link"
-                >
-                  <span>🐙</span> GitHub
-                </a>
-              </li>
-              <li>
-                <a href="#whatsapp" class="footer-social-link">
-                  <span>💬</span> WhatsApp channel
-                </a>
-              </li>
-              <li>
-                <a href="#discord" class="footer-social-link">
-                  <span>🎮</span> Discord
-                </a>
-              </li>
-              <li>
-                <a href="#stickers" class="footer-social-link">
-                  <span>✨</span> Stickers
-                </a>
-              </li>
-              <li>
-                <a href="#contributing" class="footer-social-link">
-                  <span>🤝</span> Contributing
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="footer-bottom">
-          <p>© 2026 kiosy.my.id. All rights reserved.</p>
-          <div class="footer-legal">
-            <a href="#privacy">Privacy</a>
-            <a href="#terms">Terms</a>
-          </div>
-        </div>
-      </div>
-    </footer>
+<DownloadSection />
+<Footer />
 
     <!-- Script Luar Angkasa 3D, Laser, Gerak Hidup 7 Robot + Mouse Shake, & Text Fade -->
     <script>
