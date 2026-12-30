@@ -31,7 +31,7 @@ export const ui = {
       guides: 'Guides',
       download: 'Download',
       badge: 'OPEN BETA',
-      meetTitle: 'Meet Kiosy',
+      meetTitle: 'Hello Kiosy',
       meetDesc: 'Your personal AI agent team in one unified workspace.',
       meetCta: 'View latest release →',
       featTitle: 'Core Features',
