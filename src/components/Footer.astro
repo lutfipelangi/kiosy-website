@@ -1,22 +1,71 @@
 ---
+interface Props {
+  lang?: 'id' | 'en';
+}
+
+const { lang = 'id' } = Astro.props;
 const year = new Date().getFullYear();
 const version = "0.1.243";
 const repoUrl = "https://github.com/lutfipelangi/kiosy-releases";
 const releasesUrl = `${repoUrl}/releases`;
 const issuesUrl = `${repoUrl}/issues`;
 const siteUrl = "https://kiosy.my.id";
+const homeHref = lang === 'en' ? '/en/' : '/';
+
+const copy = {
+  id: {
+    desc: "Tim agen AI pribadi Anda dalam satu ruang kerja terpadu, dengan Kiosy di sisi Anda.",
+    macTitle: "Sedang dalam tahap pengembangan",
+    colProduct: "PRODUCT",
+    features: "Fitur",
+    agents: "Tim Agen",
+    download: "Download",
+    changelog: "Changelog",
+    colResources: "RESOURCES",
+    docs: "Dokumentasi",
+    releases: "Rilis",
+    issues: "Laporkan masalah",
+    security: "Keamanan",
+    colCommunity: "COMMUNITY",
+    github: "GitHub",
+    feedback: "Masukan",
+    website: "Website",
+    privacy: "Privasi",
+    githubReleases: "GitHub Releases",
+  },
+  en: {
+    desc: "Your personal AI agent team in one unified workspace, with Kiosy by your side.",
+    macTitle: "Currently in development",
+    colProduct: "PRODUCT",
+    features: "Features",
+    agents: "AI Agents",
+    download: "Download",
+    changelog: "Changelog",
+    colResources: "RESOURCES",
+    docs: "Documentation",
+    releases: "Releases",
+    issues: "Report an issue",
+    security: "Security",
+    colCommunity: "COMMUNITY",
+    github: "GitHub",
+    feedback: "Feedback",
+    website: "Website",
+    privacy: "Privacy",
+    githubReleases: "GitHub Releases",
+  },
+};
+
+const t = copy[lang];
 ---
 
 <footer class="site-footer">
   <div class="footer-container">
     <div class="footer-brand">
-      <a href="/" class="footer-logo">
+      <a href={homeHref} class="footer-logo">
         <img src="/kiosy-mascot.webp" alt="Logo Kiosy" class="f-brand-img" />
         <span class="logo-text">kiosy.my.id</span>
       </a>
-      <p class="footer-desc">
-        Your personal AI agent team in one unified workspace, with Kiosy by your side.
-      </p>
+      <p class="footer-desc">{t.desc}</p>
       <div class="footer-badges">
         <a
           href={releasesUrl}
@@ -36,7 +85,7 @@ const siteUrl = "https://kiosy.my.id";
           <span class="status-dot" aria-hidden="true"></span>
           Windows v{version} (.exe / .zip)
         </a>
-        <span class="footer-pill is-muted" title="Sedang dalam tahap pengembangan">
+        <span class="footer-pill is-muted" title={t.macTitle}>
           macOS (Planned)
         </span>
       </div>
@@ -44,60 +93,60 @@ const siteUrl = "https://kiosy.my.id";
 
     <div class="footer-cols">
       <div class="footer-col">
-        <h4>PRODUCT</h4>
+        <h4>{t.colProduct}</h4>
         <ul>
-          <li><a href="#features">Features</a></li>
-          <li><a href="#agents">Tim Agen</a></li>
-          <li><a href="#download">Download</a></li>
+          <li><a href="#features">{t.features}</a></li>
+          <li><a href="#agents">{t.agents}</a></li>
+          <li><a href="#download">{t.download}</a></li>
           <li>
             <a href={releasesUrl} target="_blank" rel="noopener noreferrer">
-              Changelog
+              {t.changelog}
             </a>
           </li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4>RESOURCES</h4>
+        <h4>{t.colResources}</h4>
         <ul>
           <li>
             <a href={repoUrl} target="_blank" rel="noopener noreferrer">
-              Documentation
+              {t.docs}
             </a>
           </li>
           <li>
             <a href={releasesUrl} target="_blank" rel="noopener noreferrer">
-              Releases
+              {t.releases}
             </a>
           </li>
           <li>
             <a href={issuesUrl} target="_blank" rel="noopener noreferrer">
-              Report an issue
+              {t.issues}
             </a>
           </li>
           <li>
             <a href={`${repoUrl}#security`} target="_blank" rel="noopener noreferrer">
-              Security
+              {t.security}
             </a>
           </li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4>COMMUNITY</h4>
+        <h4>{t.colCommunity}</h4>
         <ul>
           <li>
             <a href={repoUrl} target="_blank" rel="noopener noreferrer">
-              GitHub
+              {t.github}
             </a>
           </li>
           <li>
             <a href={issuesUrl} target="_blank" rel="noopener noreferrer">
-              Feedback
+              {t.feedback}
             </a>
           </li>
           <li>
-            <a href={siteUrl}>Website</a>
+            <a href={siteUrl}>{t.website}</a>
           </li>
         </ul>
       </div>
@@ -108,10 +157,10 @@ const siteUrl = "https://kiosy.my.id";
     <p>© {year} kiosy.my.id. All rights reserved.</p>
     <div class="footer-bottom-links">
       <a href={`${repoUrl}#privacy`} target="_blank" rel="noopener noreferrer">
-        Privacy
+        {t.privacy}
       </a>
       <a href={releasesUrl} target="_blank" rel="noopener noreferrer">
-        GitHub Releases
+        {t.githubReleases}
       </a>
     </div>
   </div>
