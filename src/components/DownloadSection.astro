@@ -119,7 +119,7 @@ const t = copy[lang];
         </div>
 
         <div class="dl-store-buttons">
-          <a class="dl-store-pill" href="https://github.com/lutfipelangi/kiosy-releases/releases/download/mobile-v1.7.1/KiosyMobile-1.7.1.apk" target="_blank" rel="noopener noreferrer" title="Download Kiosy Mobile v1.7.1 (Android APK)" style="text-decoration:none;color:inherit;cursor:pointer;">
+          <a class="dl-store-pill" data-kiosy-android-link href="https://github.com/lutfipelangi/kiosy-releases/releases/download/mobile-v1.7.2/KiosyMobile-1.7.2.apk" target="_blank" rel="noopener noreferrer" title="Download Kiosy Mobile v1.7.2 (Android APK)" style="text-decoration:none;color:inherit;cursor:pointer;">
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
               <path fill="#34A853" d="M3.6 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l.1.1 9.2-9.2v-.2L3.7 2.3l-.1.1z"/>
               <path fill="#FBBC04" d="M16 15.6l-3.1-3.1v-.2L16 9.2l.1.1 3.6 2.1c1 .6 1 1.5 0 2.1l-3.6 2-.1.1z"/>
@@ -128,7 +128,7 @@ const t = copy[lang];
             </svg>
             <div class="dl-store-text">
               <small>Download APK</small>
-              <strong>Android v1.7.1</strong>
+              <strong data-kiosy-android-version>Android v1.7.2</strong>
             </div>
           </a>
 
@@ -221,6 +221,28 @@ const t = copy[lang];
     copyBtn.textContent = "Copied!";
     setTimeout(() => (copyBtn.textContent = "Copy"), 1800);
   });
+
+  // Auto-fetch latest Android APK release (mobile-v*)
+  fetch("https://api.github.com/repos/lutfipelangi/kiosy-releases/releases")
+    .then((res) => (res.ok ? res.json() : null))
+    .then((releases) => {
+      if (!Array.isArray(releases)) return;
+      const mobile = releases.find(
+        (r) => typeof r.tag_name === "string" && r.tag_name.startsWith("mobile-v") && !r.draft && !r.prerelease
+      );
+      if (!mobile) return;
+      const apk = (mobile.assets || []).find((a) => a.name && a.name.endsWith(".apk"));
+      if (!apk) return;
+      const ver = mobile.tag_name.replace(/^mobile-/, "");
+      document.querySelectorAll("[data-kiosy-android-link]").forEach((el) => {
+        el.setAttribute("href", apk.browser_download_url);
+        el.setAttribute("title", `Download Kiosy Mobile ${ver} (Android APK)`);
+      });
+      document.querySelectorAll("[data-kiosy-android-version]").forEach((el) => {
+        el.textContent = `Android ${ver}`;
+      });
+    })
+    .catch(() => {});
 </script>
 
 <style>
