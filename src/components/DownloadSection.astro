@@ -7,8 +7,8 @@ const { lang = 'id' } = Astro.props;
 const version = "v0.1.244";
 const debFile = "Kiosy-0.1.244-amd64.deb";
 const debUrl = `https://github.com/lutfipelangi/kiosy-releases/releases/latest/download/${debFile}`;
-const appImageUrl = "https://github.com/lutfipelangi/kiosy-releases/releases/latest/download/Kiosy-0.1.244-x86_64.AppImage";
-const winUrl = "https://github.com/lutfipelangi/kiosy-releases/releases/latest/download/Kiosy-0.1.244-setup.exe";
+const appImageUrl = "https://github.com/lutfipelangi/kiosy-releases/releases/download/v0.1.244/Kiosy-0.1.244-x86_64.AppImage";
+const winUrl = "https://github.com/lutfipelangi/kiosy-releases/releases/download/v0.1.244/Kiosy-0.1.244-setup.exe";
 const releasesUrl = "https://github.com/lutfipelangi/kiosy-releases/releases";
 
 const copy = {
@@ -169,14 +169,18 @@ const t = copy[lang];
     }
   });
 
-  let currentDebUrl = "https://github.com/lutfipelangi/kiosy-releases/releases/latest/download/Kiosy-0.1.244-amd64.deb";
+  let currentDebUrl = "https://github.com/lutfipelangi/kiosy-releases/releases/download/v0.1.244/Kiosy-0.1.244-amd64.deb";
   let currentDebFile = "Kiosy-0.1.244-amd64.deb";
 
   async function syncLatestRelease() {
     try {
-      const res = await fetch("https://api.github.com/repos/lutfipelangi/kiosy-releases/releases/latest");
+      const res = await fetch("https://api.github.com/repos/lutfipelangi/kiosy-releases/releases");
       if (!res.ok) return;
-      const data = await res.json();
+      const allReleases = await res.json();
+      const data = allReleases.find(
+        (r) => typeof r.tag_name === "string" && !r.tag_name.startsWith("mobile-") && !r.draft && !r.prerelease
+      );
+      if (!data) return;
       const tag: string | undefined = data.tag_name;
       const assets: Array<{ name: string; browser_download_url: string }> = data.assets || [];
 
