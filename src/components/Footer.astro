@@ -5,7 +5,7 @@ interface Props {
 
 const { lang = 'id' } = Astro.props;
 const year = new Date().getFullYear();
-const version = "0.1.243";
+const version = "0.1.244";
 const repoUrl = "https://github.com/lutfipelangi/kiosy-releases";
 const releasesUrl = `${repoUrl}/releases`;
 const issuesUrl = `${repoUrl}/issues`;
@@ -74,7 +74,7 @@ const t = copy[lang];
           class="footer-pill is-active"
         >
           <span class="status-dot" aria-hidden="true"></span>
-          Linux v{version} (.deb / AppImage)
+          Linux <span data-kiosy-version>v{version}</span> (.deb / AppImage)
         </a>
         <a
           href={releasesUrl}
@@ -83,7 +83,7 @@ const t = copy[lang];
           class="footer-pill is-active"
         >
           <span class="status-dot" aria-hidden="true"></span>
-          Windows v{version} (.exe / .zip)
+          Windows <span data-kiosy-version>v{version}</span> (.exe / .zip)
         </a>
         <span class="footer-pill is-muted" title={t.macTitle}>
           macOS (Planned)

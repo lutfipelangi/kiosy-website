@@ -1,28 +1,30 @@
-cat << 'EOF' > src/components/DownloadSection.astro
 ---
 interface Props {
   lang?: 'id' | 'en';
 }
 
 const { lang = 'id' } = Astro.props;
-const version = "v0.1.243";
-const debUrl = "https://github.com/lutfipelangi/kiosy-releases/releases/latest/download/Kiosy-0.1.243-amd64.deb";
-const winUrl = "https://github.com/lutfipelangi/kiosy-releases/releases/latest/download/Kiosy-0.1.243-setup.exe";
+const version = "v0.1.244";
+const debFile = "Kiosy-0.1.244-amd64.deb";
+const debUrl = `https://github.com/lutfipelangi/kiosy-releases/releases/latest/download/${debFile}`;
+const appImageUrl = "https://github.com/lutfipelangi/kiosy-releases/releases/latest/download/Kiosy-0.1.244-x86_64.AppImage";
+const winUrl = "https://github.com/lutfipelangi/kiosy-releases/releases/latest/download/Kiosy-0.1.244-setup.exe";
 const releasesUrl = "https://github.com/lutfipelangi/kiosy-releases/releases";
 
 const copy = {
   id: {
     eyebrow: "● DOWNLOAD",
     title: "Download Kiosy",
-    desc: `Dapatkan aplikasi desktop Kiosy untuk Linux dan Windows (${version}), dengan dukungan macOS dalam tahap pengembangan.`,
+    descPrefix: "Dapatkan aplikasi desktop Kiosy untuk Linux dan Windows",
+    descSuffix: "dengan dukungan macOS dalam tahap pengembangan.",
     yourSystem: "YOUR SYSTEM",
     macMeta: "Apple Silicon · Planned",
     macBtn: "Coming Soon",
     macSub: "Rencana rilis berikutnya",
-    winMeta: `Windows 10+ · x64 · ${version}`,
+    winMetaPrefix: "Windows 10+ · x64 · ",
     winBtn: "Download for Windows",
     winSubPrefix: "Pantau halaman",
-    linuxMeta: `x64 · .deb & AppImage · ${version}`,
+    linuxMetaPrefix: "x64 · .deb & AppImage · ",
     linuxBtn: "Download for Linux",
     linuxSub: "Get the AppImage instead",
     mobileTitle: "Kiosy on your phone",
@@ -34,15 +36,16 @@ const copy = {
   en: {
     eyebrow: "● DOWNLOAD",
     title: "Download Kiosy",
-    desc: `Get the Kiosy desktop app for Linux and Windows (${version}), with macOS support currently in development.`,
+    descPrefix: "Get the Kiosy desktop app for Linux and Windows",
+    descSuffix: "with macOS support currently in development.",
     yourSystem: "YOUR SYSTEM",
     macMeta: "Apple Silicon · Planned",
     macBtn: "Coming Soon",
     macSub: "Planned for a future release",
-    winMeta: `Windows 10+ · x64 · ${version}`,
+    winMetaPrefix: "Windows 10+ · x64 · ",
     winBtn: "Download for Windows",
     winSubPrefix: "Check the",
-    linuxMeta: `x64 · .deb & AppImage · ${version}`,
+    linuxMetaPrefix: "x64 · .deb & AppImage · ",
     linuxBtn: "Download for Linux",
     linuxSub: "Get the AppImage instead",
     mobileTitle: "Kiosy on your phone",
@@ -61,7 +64,9 @@ const t = copy[lang];
     <div class="dl-header">
       <span class="dl-eyebrow">{t.eyebrow}</span>
       <h2>{t.title}</h2>
-      <p>{t.desc}</p>
+      <p>
+        {t.descPrefix} (<span data-kiosy-version>{version}</span>), {t.descSuffix}
+      </p>
     </div>
 
     <!-- Baris 1: 3 Kartu Desktop OS -->
@@ -83,8 +88,8 @@ const t = copy[lang];
           <h3>Windows</h3>
           <span class="os-badge">{t.yourSystem}</span>
         </div>
-        <p class="dl-meta">{t.winMeta}</p>
-        <a href={winUrl} class="dl-btn-primary">{t.winBtn}</a>
+        <p class="dl-meta">{t.winMetaPrefix}<span data-kiosy-version>{version}</span></p>
+        <a id="dl-win-btn" href={winUrl} class="dl-btn-primary">{t.winBtn}</a>
         <span class="dl-sublink muted">
           {t.winSubPrefix} <a href={releasesUrl} target="_blank" rel="noopener noreferrer">Releases</a>
         </span>
@@ -96,9 +101,9 @@ const t = copy[lang];
           <h3>Linux</h3>
           <span class="os-badge">{t.yourSystem}</span>
         </div>
-        <p class="dl-meta">{t.linuxMeta}</p>
-        <a href={debUrl} class="dl-btn-primary">{t.linuxBtn}</a>
-        <a href={releasesUrl} target="_blank" rel="noopener noreferrer" class="dl-sublink">
+        <p class="dl-meta">{t.linuxMetaPrefix}<span data-kiosy-version>{version}</span></p>
+        <a id="dl-linux-deb-btn" href={debUrl} class="dl-btn-primary">{t.linuxBtn}</a>
+        <a id="dl-linux-appimage-btn" href={appImageUrl} target="_blank" rel="noopener noreferrer" class="dl-sublink">
           {t.linuxSub}
         </a>
       </div>
@@ -145,8 +150,8 @@ const t = copy[lang];
           <span class="dl-install-label">{t.installLabel}</span>
           <button type="button" id="copy-install-btn" class="dl-copy-btn">{t.copyBtn}</button>
         </div>
-        <pre class="dl-code" id="install-cmd"><code><span class="prompt">$</span> wget {debUrl}
-<span class="prompt">$</span> sudo dpkg -i Kiosy-0.1.243-amd64.deb</code></pre>
+        <pre class="dl-code" id="install-cmd"><code><span class="prompt">$</span> wget <span id="dl-cmd-url">{debUrl}</span>
+<span class="prompt">$</span> sudo dpkg -i <span id="dl-cmd-file">{debFile}</span></code></pre>
       </div>
     </div>
   </div>
@@ -164,10 +169,54 @@ const t = copy[lang];
     }
   });
 
+  let currentDebUrl = "https://github.com/lutfipelangi/kiosy-releases/releases/latest/download/Kiosy-0.1.244-amd64.deb";
+  let currentDebFile = "Kiosy-0.1.244-amd64.deb";
+
+  async function syncLatestRelease() {
+    try {
+      const res = await fetch("https://api.github.com/repos/lutfipelangi/kiosy-releases/releases/latest");
+      if (!res.ok) return;
+      const data = await res.json();
+      const tag: string | undefined = data.tag_name;
+      const assets: Array<{ name: string; browser_download_url: string }> = data.assets || [];
+
+      if (tag) {
+        document.querySelectorAll<HTMLElement>("[data-kiosy-version]").forEach((el) => {
+          el.textContent = tag;
+        });
+      }
+
+      const winAsset = assets.find((a) => a.name.endsWith("-setup.exe") || a.name.endsWith(".exe"));
+      const debAsset = assets.find((a) => a.name.endsWith(".deb"));
+      const appImageAsset = assets.find((a) => a.name.endsWith(".AppImage"));
+
+      const winBtn = document.getElementById("dl-win-btn") as HTMLAnchorElement | null;
+      if (winBtn && winAsset) winBtn.href = winAsset.browser_download_url;
+
+      const debBtn = document.getElementById("dl-linux-deb-btn") as HTMLAnchorElement | null;
+      if (debBtn && debAsset) {
+        debBtn.href = debAsset.browser_download_url;
+        currentDebUrl = debAsset.browser_download_url;
+        currentDebFile = debAsset.name;
+
+        const cmdUrl = document.getElementById("dl-cmd-url");
+        const cmdFile = document.getElementById("dl-cmd-file");
+        if (cmdUrl) cmdUrl.textContent = currentDebUrl;
+        if (cmdFile) cmdFile.textContent = currentDebFile;
+      }
+
+      const appImageBtn = document.getElementById("dl-linux-appimage-btn") as HTMLAnchorElement | null;
+      if (appImageBtn && appImageAsset) appImageBtn.href = appImageAsset.browser_download_url;
+    } catch {
+      // Tetap gunakan fallback v0.1.244 jika GitHub API sedang limit/offline
+    }
+  }
+
+  syncLatestRelease();
+
   const copyBtn = document.getElementById("copy-install-btn");
   copyBtn?.addEventListener("click", async () => {
-    const cmd =
-      "wget https://github.com/lutfipelangi/kiosy-releases/releases/latest/download/Kiosy-0.1.243-amd64.deb && sudo dpkg -i Kiosy-0.1.243-amd64.deb";
+    const cmd = `wget ${currentDebUrl} && sudo dpkg -i ${currentDebFile}`;
     await navigator.clipboard.writeText(cmd);
     copyBtn.textContent = "Copied!";
     setTimeout(() => (copyBtn.textContent = "Copy"), 1800);
@@ -397,4 +446,3 @@ const t = copy[lang];
     }
   }
 </style>
-EOF
